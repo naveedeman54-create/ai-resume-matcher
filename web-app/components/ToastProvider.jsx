@@ -37,14 +37,14 @@ export function ToastProvider({ children }) {
               key={toast.id}
               className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-lg transition-all ${
                 isError
-                  ? "border-rose-300 bg-rose-50 text-rose-900"
-                  : "border-[#DDAEAD] bg-white text-[#713B4B]"
+                  ? "border-[#812B4A]/35 bg-[#812B4A]/10 text-[#812B4A] backdrop-blur-md"
+                  : "border-[rgba(173,124,75,0.28)] bg-white text-[#024944]"
               }`}
             >
               {isError ? (
-                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#812B4A]" />
               ) : (
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#024944]" />
               )}
               <p className="flex-1 text-sm font-medium leading-snug">
                 {toast.message}
@@ -52,7 +52,7 @@ export function ToastProvider({ children }) {
               <button
                 type="button"
                 onClick={() => removeToast(toast.id)}
-                className="rounded-md p-0.5 text-[#713B4B]/60 hover:bg-[#F7EEE5] hover:text-[#713B4B]"
+                className="rounded-md p-0.5 text-[#024944]/60 hover:bg-[#F5F7F8] hover:text-[#024944]"
                 aria-label="Dismiss notification"
               >
                 <X className="h-4 w-4" />

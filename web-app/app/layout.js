@@ -17,7 +17,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={jakarta.className}>
-      <body className="min-h-screen bg-[#F7EEE5] text-[#713B4B]">
+      <body className="min-h-screen bg-[#F5F7F8] text-[#024944]">
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>

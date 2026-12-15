@@ -3,10 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --brand-dark: #713b4b;
-  --brand-accent: #a65f70;
-  --brand-soft: #ddaead;
-  --brand-bg: #f7eee5;
+  --rg-teal: #024944;
+  --rg-navy: #293c7c;
+  --rg-burgundy: #812b4a;
+  --rg-gold: #c7984f;
+  --rg-bronze: #ad7c4b;
+  --rg-surface: #f5f7f8;
+  --rg-card: #ffffff;
+  --rg-border: rgba(173, 124, 75, 0.28);
 }
 
 html {
@@ -14,8 +18,99 @@ html {
 }
 
 body {
-  background-color: #f7eee5;
-  color: #713b4b;
+  background-color: var(--rg-surface);
+  color: var(--rg-teal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial Highlighted Pill Word */
+.hl {
+  display: inline-block;
+  padding: 0.04em 0.34em 0.1em;
+  border-radius: 0.35em;
+  background: linear-gradient(
+    135deg,
+    var(--rg-navy) 0%,
+    var(--rg-teal) 52%,
+    var(--rg-burgundy) 100%
+  );
+  color: #ffffff;
+  box-shadow: 0 10px 28px -10px rgba(2, 73, 68, 0.45);
+}
+
+/* Ambient & Hero Motion Keyframes */
+@keyframes rgFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(42px, -34px, 0) scale(1.08);
+  }
+}
+
+@keyframes rgFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-48px, 32px, 0) scale(1.1);
+  }
+}
+
+@keyframes rgFloatC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, 38px, 0) scale(0.95);
+  }
+}
+
+@keyframes rgPulseRing {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.25;
+  }
+}
+
+.rg-orb-a {
+  animation: rgFloatA 22s ease-in-out infinite;
+}
+
+.rg-orb-b {
+  animation: rgFloatB 26s ease-in-out infinite;
+}
+
+.rg-orb-c {
+  animation: rgFloatC 30s ease-in-out infinite;
+}
+
+.rg-pulse-ring {
+  animation: rgPulseRing 3.4s ease-in-out infinite;
+}
+
+/* Slide-in Glass Navigation Sheet */
+.rg-glass-sheet {
+  background: rgba(2, 73, 68, 0.94);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .rg-orb-a,
+  .rg-orb-b,
+  .rg-orb-c,
+  .rg-pulse-ring {
+    animation: none !important;
+  }
 }

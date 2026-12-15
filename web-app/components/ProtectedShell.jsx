@@ -14,14 +14,12 @@ import {
   History,
   LayoutDashboard,
   LogOut,
-  Menu,
-  Sparkles,
   UserCircle,
   Wand2,
-  X,
 } from "lucide-react";
 import { Spinner } from "@/components/ui";
 import { useToast } from "@/components/ToastProvider";
+import AmbientMotion from "@/components/AmbientMotion";
 
 const UserContext = createContext(null);
 
@@ -75,6 +73,23 @@ export function ProtectedShell({ children }) {
     setMobileMenuOpen(false);
   }, [pathname]);
 
+  // Escape key close + body scroll lock for slide-in mobile glass menu
+  useEffect(() => {
+    if (!mobileMenuOpen) {
+      document.body.style.overflow = "";
+      return;
+    }
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   async function handleLogout() {
     setLoggingOut(true);
     try {
@@ -91,8 +106,11 @@ export function ProtectedShell({ children }) {
 
   if (checkingAuth) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7EEE5]">
-        <Spinner label="Verifying your session..." />
+      <div className="relative flex min-h-screen items-center justify-center bg-[#F5F7F8]">
+        <AmbientMotion />
+        <div className="relative z-10">
+          <Spinner label="Verifying your session..." />
+        </div>
       </div>
     );
   }
@@ -103,21 +121,76 @@ export function ProtectedShell({ children }) {
 
   return (
     <UserContext.Provider value={{ user, setUser, refreshUser: fetchUser }}>
-      <div className="flex min-h-screen flex-col bg-[#F7EEE5] text-[#713B4B]">
+      <div className="relative flex min-h-screen flex-col bg-[#F5F7F8] text-[#024944]">
+        {/* Fixed Subtle Ambient Royal Glimmer Motion Layer */}
+        <AmbientMotion />
+
+        {/* Slide-in Mobile Glass Navigation Sheet (z-index: 60) */}
+        <div
+          aria-hidden={!mobileMenuOpen}
+          className={`rg-glass-sheet fixed inset-0 z-[60] flex flex-col justify-between px-6 py-8 text-white transition-all duration-300 ease-out md:hidden ${
+            mobileMenuOpen
+              ? "pointer-events-auto translate-x-0 opacity-100"
+              : "pointer-events-none translate-x-full opacity-0"
+          }`}
+        >
+          <div className="border-b border-white/15 pb-4 pr-14">
+            <p className="text-lg font-extrabold tracking-tight text-white">
+              <span className="text-[#C7984F]">AI</span> Resume-to-Job Matcher
+            </p>
+            <p className="mt-1 truncate text-xs text-white/75">
+              {user.name} · {user.email}
+            </p>
+          </div>
+
+          <nav className="my-auto flex flex-col gap-2 py-6">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active =
+                pathname === item.href ||
+                pathname.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center gap-3 rounded-xl px-4 py-3 text-base font-bold transition ${
+                    active
+                      ? "bg-[#812B4A] text-white shadow-sm"
+                      : "text-white/90 hover:bg-white/10"
+                  }`}
+                >
+                  <Icon className="h-5 w-5 text-[#C7984F]" />
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            disabled={loggingOut}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-bold text-white transition hover:bg-[#812B4A]"
+          >
+            <LogOut className="h-4 w-4" />
+            {loggingOut ? "Logging out..." : "Log Out"}
+          </button>
+        </div>
+
         {/* Top Navigation Bar */}
-        <header className="sticky top-0 z-40 border-b border-[#DDAEAD] bg-white/95 backdrop-blur">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            {/* Brand */}
+        <header className="sticky top-0 z-40 border-b border-[rgba(173,124,75,0.28)] bg-white/92 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+            {/* Prominent Bold Brand Title */}
             <Link
               href="/dashboard"
-              className="flex min-w-0 items-center gap-2.5"
+              className="min-w-0 truncate font-extrabold tracking-tight text-[#024944] transition hover:opacity-90"
+              style={{
+                fontSize: "clamp(17px, 1.55vw, 23px)",
+                letterSpacing: "-0.025em",
+              }}
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#713B4B] text-white shadow-sm">
-                <Sparkles className="h-5 w-5" />
-              </span>
-              <span className="truncate text-sm font-extrabold tracking-tight text-[#713B4B] sm:text-base lg:text-lg">
-                AI Resume-to-Job Matcher
-              </span>
+              <span className="text-[#812B4A]">AI</span> Resume-to-Job Matcher
             </Link>
 
             {/* Desktop Nav */}
@@ -131,10 +204,10 @@ export function ProtectedShell({ children }) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
+                    className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-bold transition ${
                       active
-                        ? "bg-[#A65F70] text-white shadow-sm"
-                        : "text-[#713B4B] hover:bg-[#F7EEE5]"
+                        ? "bg-[#812B4A] text-white shadow-sm"
+                        : "text-[#024944] hover:bg-[#F5F7F8] hover:text-[#293C7C]"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -146,86 +219,57 @@ export function ProtectedShell({ children }) {
 
             {/* Desktop User & Logout */}
             <div className="hidden items-center gap-3 md:flex">
-              <span className="max-w-[140px] truncate rounded-full border border-[#DDAEAD] bg-[#F7EEE5] px-3 py-1 text-xs font-semibold text-[#713B4B]">
+              <span className="max-w-[140px] truncate rounded-full border border-[rgba(173,124,75,0.35)] bg-[#F5F7F8] px-3 py-1 text-xs font-bold text-[#024944]">
                 {user.name}
               </span>
               <button
                 type="button"
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#DDAEAD] bg-white px-3 py-2 text-xs font-bold text-[#713B4B] transition hover:border-[#A65F70] hover:bg-[#F7EEE5] disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[rgba(173,124,75,0.35)] bg-white px-3 py-2 text-xs font-bold text-[#293C7C] transition hover:border-[#293C7C] hover:bg-[#293C7C] hover:text-white disabled:opacity-60"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 {loggingOut ? "Exiting..." : "Logout"}
               </button>
             </div>
 
-            {/* Mobile Hamburger Button */}
+            {/* Mobile 3-line Morphing Burger Button (z-index: 70) */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="inline-flex items-center justify-center rounded-xl border border-[#DDAEAD] bg-white p-2 text-[#713B4B] transition hover:bg-[#F7EEE5] md:hidden"
+              className={`relative z-[70] flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-1.5 rounded-full border transition md:hidden ${
+                mobileMenuOpen
+                  ? "border-white/30 bg-white/10"
+                  : "border-[rgba(173,124,75,0.35)] bg-white"
+              }`}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <Menu className="h-5 w-5" />
-              )}
+              <span
+                className={`block h-0.5 w-5 rounded-full transition-all duration-300 ${
+                  mobileMenuOpen
+                    ? "translate-y-2 rotate-45 bg-white"
+                    : "bg-[#024944]"
+                }`}
+              />
+              <span
+                className={`block h-0.5 w-5 rounded-full transition-all duration-300 ${
+                  mobileMenuOpen ? "opacity-0 bg-white" : "bg-[#024944]"
+                }`}
+              />
+              <span
+                className={`block h-0.5 w-5 rounded-full transition-all duration-300 ${
+                  mobileMenuOpen
+                    ? "-translate-y-2 -rotate-45 bg-white"
+                    : "bg-[#024944]"
+                }`}
+              />
             </button>
           </div>
-
-          {/* Collapsible Mobile Menu (works cleanly at 360px+) */}
-          {mobileMenuOpen && (
-            <div className="border-t border-[#DDAEAD] bg-white px-4 pb-4 pt-3 md:hidden">
-              <div className="mb-3 rounded-xl border border-[#DDAEAD] bg-[#F7EEE5] px-3.5 py-2.5">
-                <p className="truncate text-sm font-bold text-[#713B4B]">
-                  {user.name}
-                </p>
-                <p className="truncate text-xs text-[#713B4B]/70">
-                  {user.email}
-                </p>
-              </div>
-
-              <nav className="flex flex-col gap-1">
-                {NAV_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  const active =
-                    pathname === item.href ||
-                    pathname.startsWith(`${item.href}/`);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
-                        active
-                          ? "bg-[#A65F70] text-white"
-                          : "text-[#713B4B] hover:bg-[#F7EEE5]"
-                      }`}
-                    >
-                      <Icon className="h-4 w-4" />
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <button
-                type="button"
-                onClick={handleLogout}
-                disabled={loggingOut}
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#DDAEAD] bg-white px-4 py-2.5 text-sm font-bold text-[#713B4B] transition hover:border-[#A65F70] hover:bg-[#F7EEE5]"
-              >
-                <LogOut className="h-4 w-4" />
-                {loggingOut ? "Logging out..." : "Log Out"}
-              </button>
-            </div>
-          )}
         </header>
 
-        {/* Main Content Area */}
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+        {/* Main Content Area (above ambient layer) */}
+        <main className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
           {children}
         </main>
       </div>

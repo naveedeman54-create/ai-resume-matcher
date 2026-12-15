@@ -8,11 +8,14 @@ const config = {
   theme: {
     extend: {
       colors: {
-        brand: {
-          dark: "#713B4B",
-          accent: "#A65F70",
-          soft: "#DDAEAD",
-          bg: "#F7EEE5",
+        rg: {
+          teal: "#024944",
+          navy: "#293C7C",
+          burgundy: "#812B4A",
+          gold: "#C7984F",
+          bronze: "#AD7C4B",
+          surface: "#F5F7F8",
+          card: "#FFFFFF",
         },
       },
     },
