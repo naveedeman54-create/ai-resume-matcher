@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-dark: #713b4b;
+  --brand-accent: #a65f70;
+  --brand-soft: #ddaead;
+  --brand-bg: #f7eee5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f7eee5;
+  color: #713b4b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

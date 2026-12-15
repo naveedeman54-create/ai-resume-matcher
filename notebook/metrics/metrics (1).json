@@ -1,0 +1,58 @@
+{
+  "model_version": "lgbm-minilm-v1.0",
+  "dataset": "cnamuangtoun/resume-job-description-fit",
+  "samples_total": 6241,
+  "train_samples": 4992,
+  "test_samples": 1249,
+  "test_accuracy": 0.494,
+  "test_macro_f1": 0.476,
+  "feature_names": [
+    "sem_sim",
+    "tfidf_sim",
+    "overlap_ratio",
+    "matched_count",
+    "jd_skill_count",
+    "len_ratio"
+  ],
+  "feature_importances": [
+    3718,
+    3726,
+    1014,
+    435,
+    1693,
+    3330
+  ],
+  "classification_report": {
+    "No Fit": {
+      "precision": 0.6417322834645669,
+      "recall": 0.5182829888712241,
+      "f1-score": 0.5734388742304309,
+      "support": 629.0
+    },
+    "Potential Fit": {
+      "precision": 0.3870056497175141,
+      "recall": 0.4405144694533762,
+      "f1-score": 0.4120300751879699,
+      "support": 311.0
+    },
+    "Good Fit": {
+      "precision": 0.3979328165374677,
+      "recall": 0.49838187702265374,
+      "f1-score": 0.4425287356321839,
+      "support": 309.0
+    },
+    "accuracy": 0.49399519615692555,
+    "macro avg": {
+      "precision": 0.47555691657318294,
+      "recall": 0.4857264451157514,
+      "f1-score": 0.47599922835019487,
+      "support": 1249.0
+    },
+    "weighted avg": {
+      "precision": 0.5179900749971473,
+      "recall": 0.49399519615692555,
+      "f1-score": 0.5008613167211725,
+      "support": 1249.0
+    }
+  }
+}

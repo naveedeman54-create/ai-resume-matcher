@@ -1,0 +1,4 @@
+Test Case,Predicted Label,Match Score,Confidence,Matched Skills,Missing Skills
+TC-ML-01 (Strong Fit),No Fit,18,0.7179,"docker, fastapi, git, machine learning, python, pytorch, scikit-learn, sql",None
+TC-ML-02 (Partial Fit),No Fit,26,0.6678,python,"aws, docker, mongodb, next.js, node.js, react, typescript"
+TC-ML-03 (Weak / No Fit),No Fit,14,0.848,None,"arduino, c++, esp32, fpga, linux, matlab, robotics, ros, ros 2, verilog"
