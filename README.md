@@ -51,7 +51,7 @@ Configure these variables in your Vercel project settings (avoid committing real
 ## Running the ML Service Locally
 
 ```bash
-git clone [https://github.com/naveedeman54-create/ai-resume-matcher.git](https://github.com/naveedeman54-create/ai-resume-matcher.git)
+git clone https://github.com/naveedeman54-create/ai-resume-matcher.git
 cd ai-resume-matcher/ml-service
 pip install -r requirements.txt
 uvicorn app:app --host 0.0.0.0 --port 8000
@@ -60,7 +60,7 @@ uvicorn app:app --host 0.0.0.0 --port 8000
 Verify the service health endpoint:
 
 ```text
-GET [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
+GET http://127.0.0.1:8000/health
 ```
 
 Expected response:
